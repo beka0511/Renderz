@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Renderz — Rosters & Compare</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">Renderz</div>
+      <div class="tag">Rosters • Compare • News • Events</div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-btn active" data-section="home">Главная</button>
+      <button class="nav-btn" data-section="players">Игроки</button>
+      <button class="nav-btn" data-section="compare">Сравнить</button>
+      <button class="nav-btn" data-section="news">Новости</button>
+      <button class="nav-btn" data-section="events">События</button>
+    </nav>
+
+    <div class="actions">
+      <input id="searchInput" placeholder="Поиск игроков, новостей..." />
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME -->
+    <section id="home" class="section">
+  <!-- HERO БЛОК -->
+  <div class="hero glass">
+    <h1>Renderz — Football Hub</h1>
+    <p class="lead">
+      FIFA-Mobile Сравнивай игроков, смотри составы команд, читай последние новости и следи за эксклюзивными ивентами.
+    </p>
+    <div class="hero-cta">
+      <button class="cta" data-section="players">Перейти к игрокам</button>
+      <button class="cta ghost" data-section="news">Последние новости</button>
+      <button class="cta ghost" data-section="events">События и турниры</button>
+    </div>
+    <div class="hero-info">
+      <div class="stat-box">
+        <h2>999+</h2>
+        <p>Топ игроков</p>
+      </div>
+      <div class="stat-box">
+        <h2>15</h2>
+        <p>Предстоящие события</p>
+      </div>
+      <div class="stat-box">
+        <h2>5</h2>
+        <p>Активных промокодов</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ТРИ КАРТОЧКИ -->
+  <div class="three-cards">
+    <div class="card glass">
+      <h3>Топ игроков сезона</h3>
+      <ul id="homeTopPlayers">
+        <li><strong>Bektur j.</strong> — Forward, 22 года, Рейтинг 88</li>
+        <li><strong>Pedri G.</strong> — Midfielder, 25 лет, Рейтинг 82</li>
+        <li><strong>Cubarsi B.</strong> — Defender, 27 лет, Рейтинг 79</li>
+        <li><strong>Mbappe K.</strong> — Goalkeeper, 30 лет, Рейтинг 85</li>
+        <li><strong>Lewandovski.</strong> — Forward, 20 лет, Рейтинг 90</li>
+      </ul>
+    </div>
+
+    <div class="card glass">
+      <h3>Ближайшие события</h3>
+      <ul id="homeEvents">
+        <li>20.11 — Турнир Барселона vs Реал Мадрид</li>
+        <li>25.11 — Онлайн чемпионат FIFA 23</li>
+        <li>30.11 — Лига чемпионов: Ливерпуль vs ПСЖ</li>
+        <li>05.12 — Турнир промокодов и бонусов</li>
+        <li>10.12 — Специальный матч для топ-игроков</li>
+      </ul>
+    </div>
+
+    <div class="card glass">
+      <h3>Активные промокоды</h3>
+      <ul id="homePromo">
+        <li><strong>GOAL10</strong> — 10% скидка на внутриигровые бонусы</li>
+        <li><strong>NEON20</strong> — 20% на улучшения игроков</li>
+        <li><strong>FIFA5</strong> — 5 бесплатных матчей в турнире</li>
+        <li><strong>LEGEND50</strong> — Увеличение рейтинга игрока на 50 очков</li>
+        <li><strong>STAR15</strong> — 15% скидка на покупку топ-карточек</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+    <!-- PLAYERS -->
+    <section id="players" class="section hidden">
+      <div class="section-head">
+        <h2>Игроки</h2>
+        <div class="controls">
+          <select id="teamFilter"><option value="all">Все команды</option></select>
+          <select id="posFilter"><option value="all">Все позиции</option></select>
+          <select id="sortFilter"><option value="rating">По рейтингу</option><option value="name">По имени</option></select>
+          <button id="resetFilters" class="mini">Сброс</button>
+        </div>
+      </div>
+
+      <div id="playersGrid" class="grid"></div>
+      <p class="note">Клик по карте — переворот и подробная статистика. Нажми "Добавить в сравнение" для включения в слоты.</p>
+    </section>
+
+    <!-- COMPARE -->
+    <section id="compare" class="section hidden">
+      <h2>Сравнение игроков</h2>
+      <div class="compare-controls card glass">
+        <input id="compareSearch" placeholder="Найти игрока по имени..." />
+        <button id="compareAdd" class="mini">Добавить</button>
+        <div class="note">Добавляй по имени, затем смотри оба игрока в слотах.</div>
+      </div>
+
+      <div class="compare-area">
+        <div id="slotA" class="compare-slot card">Слот A пуст</div>
+        <div id="slotB" class="compare-slot card">Слот B пуст</div>
+      </div>
+
+      <div id="compareResult" class="card result hidden"></div>
+    </section>
+
+    <!-- NEWS -->
+    <section id="news" class="section hidden">
+      <h2>Новости</h2>
+      <div id="newsGrid" class="news-grid"></div>
+    </section>
+
+    <!-- EVENTS -->
+    <section id="events" class="section hidden">
+      <h2>События</h2>
+      <div id="eventsGrid" class="events-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>© 2025 Renderz — demo. Local data in app.js</div>
+  </footer>
+
+  <!-- TEMPLATES -->
+  <template id="playerTpl">
+    <article class="player-card card-3d">
+      <div class="inner card-front">
+        <div class="photo" alt="player"></div>
+        <div class="bar">
+          <div class="left">
+            <div class="pname"></div>
+            <div class="pmeta muted"></div>
+          </div>
+          <div class="rating gold"></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><span class="label">PAC</span><div class="meter"><div class="val pac"></div></div></div>
+          <div class="stat"><span class="label">SHO</span><div class="meter"><div class="val sho"></div></div></div>
+          <div class="stat"><span class="label">PAS</span><div class="meter"><div class="val pas"></div></div></div>
+        </div>
+        <div class="card-actions">
+          <button class="btn view">Просмотр</button>
+          <button class="btn add-compare">Добавить в сравнение</button>
+        </div>
+      </div>
+      <div class="inner card-back">
+        <h3 class="pname"></h3>
+        <div class="pmeta muted"></div>
+        <p class="bio"></p>
+        <div class="fullstats"></div>
+      </div>
+    </article>
+  </template>
+
+  <template id="newsTpl">
+    <article class="news-card card glass">
+      <img class="nimg" alt="">
+      <h3 class="ntitle"></h3>
+      <p class="ntext"></p>
+      <div class="ndate muted"></div>
+    </article>
+  </template>
+
+  <template id="eventTpl">
+    <article class="event-card card glass">
+      <img class="eimg" alt="">
+      <h3 class="etitle"></h3>
+      <p class="etext"></p>
+      <div class="edate muted"></div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
